@@ -6,7 +6,7 @@ class ProductNotFoundError(Exception):
 class ProductPriceError(Exception):
     def __init__(self):
         self.message = "El precio del producto no es correcto"
-        super().__init__("El precio del producto no es correcto")
+        super().__init__(self.message)
 
 class ProductParamsError(Exception):
     def __init__(self):

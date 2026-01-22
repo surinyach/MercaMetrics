@@ -3,8 +3,7 @@ from typing import Optional, List
 
 from entities.product_entity import ProductEntity
 from repositories.models.product_orm import Product
-
-from exceptions.product_exception import ProductNotCreated
+from repositories.models.store_orm import Store
 
 class ProductRepository(ProductRepositoryInterface):
     def __init__(self, session):
@@ -18,9 +17,12 @@ class ProductRepository(ProductRepositoryInterface):
     
     def insert_product(self, name: str, store: str, current_price: Optional[float]) -> Optional[ProductEntity]:
         try:
+            store_obj = self.session.query(Store).filter(Store.name == store).one()
+            
             product_db = Product(
                 name = name,
                 current_price = current_price,
+                store_id = store_obj.id
             )
 
             self.session.add(product_db)
