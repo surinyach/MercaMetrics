@@ -37,3 +37,42 @@ def test_create_store_repository_error(store_service, mock_repository):
     mock_repository.insert_store.return_value = None
     with pytest.raises(StoreNotCreatedError):
         store_service.create_store("mercadona")
+
+# Successful store get
+def test_get_store_success(store_service, mock_repository):
+    mock_repository.get_store.return_value = StoreEntity(
+        name = "alcampo",
+        id = 2
+    )
+
+    store = store_service.get_store_by_name("alcampo")
+
+    assert store.id == None
+    assert store.name == "alcampo"
+    mock_repository.get_store.assert_called_once()
+
+# Successful store delete
+def test_delete_store_success(store_service, mock_repository):
+    mock_repository.erase_store.return_value = StoreEntity(
+        name = "mercadona",
+        id = 1
+    )
+
+    store = store_service.delete_store(name = "mercadona")
+
+    assert store.id == None
+    assert store.name == "mercadona"
+    mock_repository.erase_store.assert_called_once_with(name = "mercadona")
+
+# Successful store update
+def test_update_store_success(store_service, mock_repository):
+    mock_repository.update_store.return_value = StoreEntity(
+        name = "alcampo",
+        id = 1
+    )
+
+    store = store_service.update_store(name = "mercadona", new_name = "alcampo")
+
+    assert store.id == None
+    assert store.name == "alcampo"
+    mock_repository.update_store.assert_called_once_with(name = "mercadona", new_name = "alcampo")
