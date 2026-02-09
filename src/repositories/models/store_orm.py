@@ -1,5 +1,5 @@
-from sqlalchemy import Column, Integer, Float, String
-from sqlalchemy.orm import relationship
+from sqlalchemy import Column, Integer, String
+from sqlalchemy.orm import Mapped, relationship
 from repositories.database import Base
 
 class Store(Base):
@@ -8,4 +8,4 @@ class Store(Base):
     name = Column(String(255), nullable = False, unique = True)
 
     # ORM Relationships
-    products = relationship('Product', back_populates='store')
+    products: Mapped["Product"] = relationship(back_populates="store")

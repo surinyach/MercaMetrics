@@ -14,7 +14,7 @@ class StoreService(StoreServiceInterface):
         if not name:
             raise StoreNotNameError
         
-        new_store = self.repository.insert_store(name)
+        new_store = self.repository.insert_store(name.lower())
 
         if not new_store:
             raise StoreNotCreatedError
@@ -24,7 +24,7 @@ class StoreService(StoreServiceInterface):
         )
 
     def get_store_by_name(self, name: str) -> StoreEntity:
-        store = self.repository.get_store(name)
+        store = self.repository.get_store(name.lower())
         
         if not store:
             raise StoreNotFoundError
@@ -47,7 +47,7 @@ class StoreService(StoreServiceInterface):
         return stores_api
     
     def delete_store(self, name: str) -> StoreEntity:
-        del_store = self.repository.erase_store(name = name)
+        del_store = self.repository.erase_store(name = name.lower())
         if del_store is None:
             raise StoreNotDeletedError
         return StoreEntity(
@@ -55,7 +55,7 @@ class StoreService(StoreServiceInterface):
         )
 
     def update_store(self, name: str, new_name: str) -> StoreEntity:
-        upd_store = self.repository.update_store(name = name, new_name = new_name)
+        upd_store = self.repository.update_store(name = name.lower(), new_name = new_name.lower())
         if upd_store is None:
             raise StoreNotUpdatedError
         return StoreEntity(
