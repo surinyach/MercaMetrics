@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, Float, String, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, relationship
+from typing import List
 from repositories.database import Base
+from repositories.models.association_product_grocery_list import products_grocery_lists
 
 class Product(Base):
     __tablename__ = "products"
@@ -14,4 +16,9 @@ class Product(Base):
     )
 
     # ORM Relationships
-    store: Mapped["Store"] = relationship(back_populates="products")
+    store: Mapped["Store"] = relationship("Store", back_populates="products")
+    grocery_lists: Mapped[List["GroceryList"]] = relationship(
+        "GroceryList",
+        secondary = products_grocery_lists,
+        back_populates = "products"
+    )

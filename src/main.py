@@ -1,6 +1,10 @@
 from fastapi import FastAPI
 from repositories.database import engine, Base
 
+# All models have to be imported before running the app to avoid
+# foreign key errors due 'not found reference table'
+from repositories import models
+
 from api.routers.product_router import product_router
 from api.error_handlers.product_error_handler import product_error_handlers
 
