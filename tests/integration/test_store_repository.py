@@ -37,19 +37,19 @@ def test_insert_store_success(repository, db_session):
 # Get store success
 def test_get_store_success(repository):
     # Insertion of a new store for test
-    repository.insert_store(name = "Alcampo")
+    repository.insert_store(name = "alcampo")
 
     # Execution
-    get_store = repository.get_store(name = "Alcampo")
+    get_store = repository.get_store(name = "alcampo")
 
     # Verification 1. Expected result
     assert get_store is not None
-    assert get_store.name == "Alcampo"
+    assert get_store.name == "alcampo"
 
 # Get store fail
 def test_get_store_error(repository):
     # Execution with a non-existing store
-    store = repository.get_store(name = "Fail")
+    store = repository.get_store(name = "fail")
     
     # Verification
     assert store is None
@@ -57,9 +57,9 @@ def test_get_store_error(repository):
 # Get all stores success
 def test_get_all_stores_success(repository):
     # Insert stores into the test database
-    repository.insert_store(name = "Mercadona")
-    repository.insert_store(name = "Alcampo")
-    repository.insert_store(name = "Lidl")
+    repository.insert_store(name = "mercadona")
+    repository.insert_store(name = "alcampo")
+    repository.insert_store(name = "lidl")
 
     # Execution
     all_stores = repository.get_all_stores()
@@ -70,7 +70,7 @@ def test_get_all_stores_success(repository):
 
     flag = False
     for store in all_stores:
-        if store.name == "Mercadona":
+        if store.name == "mercadona":
             flag = True
             break
     assert flag == True
@@ -78,31 +78,31 @@ def test_get_all_stores_success(repository):
 # Erase store success
 def test_erase_store_success(repository):
     # Insert one store into the test database
-    repository.insert_store(name = "Aldi")
+    repository.insert_store(name = "aldi")
 
     # Execution
-    del_store = repository.erase_store(name = "Aldi")
+    del_store = repository.erase_store(name = "aldi")
 
     # Verification
     assert del_store is not None
-    assert del_store.name == "Aldi"
-    store = repository.get_store(name = "Aldi")
+    assert del_store.name == "aldi"
+    store = repository.get_store(name = "aldi")
     assert store is None
 
 # Update store success
 def test_update_store_success(repository):
     # Insert one store into the test database
-    repository.insert_store(name = "Carrefour")
+    repository.insert_store(name = "carrefour")
 
     # Insertion verification
-    store = repository.get_store(name = "Carrefour")
-    assert store.name == "Carrefour"
+    store = repository.get_store(name = "carrefour")
+    assert store.name == "carrefour"
 
     # Execution
-    update_store = repository.update_store(name = "Carrefour", new_name = "Capbrabo")
+    update_store = repository.update_store(name = "carrefour", new_name = "capbrabo")
 
     # Verification
     assert update_store is not None
-    assert update_store.name == "Capbrabo"
-    store = repository.get_store(name = "Carrefour")
+    assert update_store.name == "capbrabo"
+    store = repository.get_store(name = "carrefour")
     assert store is None

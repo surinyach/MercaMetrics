@@ -19,6 +19,7 @@ def _list_product_entity_to_product_dto(products: List[ProductEntity]):
         ))
     return products_dto
 
+# API Endpoints
 @product_router.post("/create_product", tags=["product"], response_model=ProductResponse)
 def create_product(product: CreateProductDTO, product_factory = Depends(get_product_service)):
     n_product =  product_factory.service.create_product(

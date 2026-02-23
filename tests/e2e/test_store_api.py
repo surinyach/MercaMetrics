@@ -7,7 +7,7 @@ import json
 def test_api_create_store_success(client, mock_store_factory):
     # Mock configuration
     mock_store_factory.service.create_store.return_value = StoreEntity(
-        name = "Alcampo"
+        name = "alcampo"
     )
     
     # JSON recieved from frontend
@@ -20,7 +20,7 @@ def test_api_create_store_success(client, mock_store_factory):
     # Verification
     assert response.status_code == 200
     data = response.json()
-    assert data["stores"][0]["name"] == "Alcampo"
+    assert data["stores"][0]["name"] == "alcampo"
 
     mock_store_factory.service.create_store.assert_called_once_with(
         name = "Alcampo"
@@ -48,7 +48,7 @@ def test_api_create_store_not_name(client, mock_store_factory):
 def test_api_get_store_by_name_success(client, mock_store_factory):
     # Configure mock
     mock_store_factory.service.get_store_by_name.return_value = StoreEntity(
-        name = "Alcampo"
+        name = "alcampo"
     )
 
     # JSON recieved from the frontend
@@ -62,7 +62,7 @@ def test_api_get_store_by_name_success(client, mock_store_factory):
     assert response.status_code == 200
     data = response.json()
     assert data["message"] == "La tienda Alcampo se ha obtrenido satisfactoriamente"
-    assert data["stores"][0]["name"] == "Alcampo"
+    assert data["stores"][0]["name"] == "alcampo"
 
     mock_store_factory.service.get_store_by_name.assert_called_once_with(
         name = "Alcampo"
@@ -71,7 +71,11 @@ def test_api_get_store_by_name_success(client, mock_store_factory):
 # Get all stores success
 def test_api_get_all_stores_sucess(client,  mock_store_factory):
     # Configure mock
-    mock_store_factory.service.get_all_stores.return_value = [StoreEntity(name = "Mercadona"), StoreEntity(name = "Alcampo"), StoreEntity(name = "Lidl")]
+    mock_store_factory.service.get_all_stores.return_value = [
+        StoreEntity(name = "mercadona"),
+        StoreEntity(name = "alcampo"), 
+        StoreEntity(name = "lidl")
+    ]
 
     # JSON recieved from the frontend
     payload = {}
@@ -82,7 +86,7 @@ def test_api_get_all_stores_sucess(client,  mock_store_factory):
     assert response.status_code == 200
     data = response.json()
     assert data["message"] == "Se han obtenido todas las tiendas del sistema satisfactoriamente"
-    check_stores = [StoreDTO(name = "Mercadona"), StoreDTO(name = "Alcampo"), StoreDTO(name = "Lidl")]
+    check_stores = [StoreDTO(name = "mercadona"), StoreDTO(name = "alcampo"), StoreDTO(name = "lidl")]
     flag = 0
     for i in range(0, len(data["stores"])):
         if data["stores"][i]["name"] == check_stores[i].name:

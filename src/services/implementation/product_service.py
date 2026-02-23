@@ -1,6 +1,6 @@
 from services.interfaces.product_service_interface import ProductServiceInterface
 from repositories.interfaces.product_repository_interface import ProductRepositoryInterface
-from typing import Optional, List
+from typing import  List
 
 from entities.product_entity import ProductEntity
 

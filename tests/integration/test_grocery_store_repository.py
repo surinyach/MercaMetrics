@@ -145,19 +145,3 @@ def test_get_all_grocery_lists_success(repository, db_session):
     assert len(grocery_lists) == 3
     assert grocery_lists[1].products[1].name == product_names[1]
     assert grocery_lists[0].active == True
-
-# Get grocery lists by date success
-def test_get_grocery_lists_by_date_success(repository, db_session):
-    # Insert grocery lists into the test database
-    product_list = _insert_products(db_session, product_names, store_names)
-    _insert_grocery_lists(repository, 3, product_list)
-    grocery_lists = repository.get_all_grocery_lists()
-
-    # Execution
-    date_grocery_list = repository.get_grocery_lists_by_date(grocery_lists[0].date)
-
-    # Verification
-    assert date_grocery_list is not None
-    assert date_grocery_list[0].date == grocery_lists[0].date
-    assert date_grocery_list[0].products[0].name == product_names[0]
-    assert len(date_grocery_list) == 1

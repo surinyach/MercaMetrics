@@ -71,14 +71,3 @@ class GroceryListRepositoryInterface(ABC):
         Returns:
             Optional[List[GroceryListEntity]]: The list of entities representing the grocery lists, None if error
         """
-
-    @abstractmethod
-    def get_grocery_lists_by_date(self, date: datetime) -> Optional[List[GroceryListEntity]]:
-        """Retrieves the grocery lists in the system stored in the datetime timestamp
-
-        Args:
-            date (datetime): The date where the desired lists where issued
-
-        Returns:
-            Optional[List[GroceryListEntity]]: The list of entities representing the grocery lists, None if error
-        """

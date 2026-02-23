@@ -163,11 +163,3 @@ class GroceryListRepository(GroceryListRepositoryInterface):
             return self._list_orm_to_list_entity(grocery_lists)
         except Exception:
             return None
-        
-    def get_grocery_lists_by_date(self, date: datetime) -> Optional[List[GroceryListEntity]]:
-        try:
-            stmt = select(GroceryList).where(GroceryList.date == date)
-            grocery_lists = self.db_session.execute(stmt).scalars().all()
-            return self._list_orm_to_list_entity(grocery_lists)
-        except Exception:
-            return None
