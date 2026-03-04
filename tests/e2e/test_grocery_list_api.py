@@ -5,6 +5,8 @@ from typing import List
 from entities.grocery_list_entity import GroceryListEntity
 from entities.product_entity import ProductEntity
 
+from exceptions.grocery_list_exception import GroceryListNotCreated
+
 # Global variables
 product_names = ["leche", "garbanzos", "atún"]
 store_names = ["mercadona", "carrefour", "alcampo"]
@@ -64,6 +66,36 @@ def test_api_create_grocery_list_success(client, mock_grocery_list_factory):
     mock_grocery_list_factory.service.create_grocery_list.assert_called_once_with(
         products = products
     )
+
+# Create grocery list endpoint fail: No products provided
+def test_create_grocery_list_fail(client):
+    # JSON recieved from the frontend
+    payload = {}
+
+    # Execution
+    response = client.post("/create_grocery_list", json = payload)
+
+    # Verification
+    assert response.status_code == 422
+
+# Create grocery list endpoint fail: Product not existing
+def test_create_grocery_list_fail(client, mock_grocery_list_factory):
+    # Configure Mock
+    mock_grocery_list_factory.service.create_grocery_list.side_effect = GroceryListNotCreated()
+
+    # JSON recieved from the client
+    payload = {}
+    payload = _generate_products_payload("products", payload, product_names, store_names)
+
+    # Execution
+    response = client.post("create_grocery_list", json = payload)
+
+    # Verification
+    assert response.status_code == 500
+    data = response.json()
+    assert data["error"] == "Error de insercion"
+    assert data["message"] == "Error creando la lista de la compra"
+    mock_grocery_list_factory.service.create_grocery_list.assert_called_once()
 
 # Delete grocery list endpoint success
 def test_delete_grocery_list_success(client, mock_grocery_list_factory):
@@ -152,3 +184,33 @@ def test_update_grocery_list_products(mock_grocery_list_factory, client):
         id = 1, 
         new_products = new_products
     )
+
+# Get all grocery lists success
+def test_get_all_grocery_lists_success(mock_grocery_list_factory, client):
+    products = _get_product_list()
+    date = datetime.now()
+
+    # Mock configuration
+    mock_grocery_list_factory.service.get_all_grocery_lists.return_value = [
+        GroceryListEntity(
+            date = date,
+            products = products,
+            active = True,
+            id = 1
+        ),
+        GroceryListEntity(
+            date = date,
+            products = products,
+            active = False,
+            id = 2
+        )
+    ]
+
+    # Execution
+    response = client.get("/get_all_grocery_lists")
+
+    # Verfication
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["grocery_lists"]) == 2
+    mock_grocery_list_factory.service.get_all_grocery_lists.assert_called_once()

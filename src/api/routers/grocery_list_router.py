@@ -109,7 +109,7 @@ def update_grocery_list_products(grocery_list: UpdateProductsGroceryListDTO, gro
 
 @grocery_list_router.get("/get_all_grocery_lists", tags=["grocery_list"], response_model=GroceryListResponse)
 def get_all_grocery_lists(grocery_list_factory = Depends(get_grocery_list_service)):
-    grocery_lists = grocery_list_factory.get_all_grocery_lists()
+    grocery_lists = grocery_list_factory.service.get_all_grocery_lists()
     return GroceryListResponse(
         grocery_lists = _list_grocery_list_entity_to_list_grocery_list_dto(grocery_lists),
         message = "Listas de la compra obtenidas satisfactoriamente"
